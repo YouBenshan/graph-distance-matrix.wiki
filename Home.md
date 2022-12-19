@@ -3,8 +3,8 @@
     比如CH算法，在百万级别顶点和边的图中，能够达到每秒几千次顶点间距离的计算。但在一些场景下，需要更高的计算性能，获取10K级别顶点之间的距离矩阵。仅仅依靠CH算法，需要千秒级别的计算时间。当需要计算时间在1秒甚至100ms以下时，CH等算法将无法胜任。
 
 # 目标
-    演示以秒级以下的计算时间，10K*10K的距离矩阵的计算。如果限制搜索的最远距离范围，性能能提高到100ms以下。
-    为了节省云计算资源，选取Colorado路网对应的有向图，包含435K顶点1M边；数据来自于[9th DIMACS](http://www.diag.uniroma1.it/~challenge9/download.shtml)。
+    演示以秒级以下的时间完成10K*10K的距离矩阵的计算。如果限制搜索的最远距离范围，性能能提高到100ms以下。
+    测试数据选取Colorado路网对应的有向图，包含435K顶点1M边；数据来自于[9th DIMACS](http://www.diag.uniroma1.it/~challenge9/download.shtml)。
     算法采用Java实现，为了方便演示API, 使用Spring boot 实现Rest接口；程序现在部署Azure（Central US区）测试用b2容器实例中：200acu+3.5g内存；受限于网络和计算资源，请求会有所延迟，但不影响需要评估的亿次距离计算量级。
 
 # 接口说明
@@ -30,6 +30,7 @@
     其他参数：
         max: 距离最大值。
             当距离>max时，停止搜索，直接赋值Integer.MAX_VALUE（2，147，483，647）；
+    
     其他说明：
         距离特殊值：
             当顶点不连通时，距离值=Integer.MAX_VALUE；
@@ -39,16 +40,17 @@
 
 # 体验API
     从小图开始：
-        下载small.gr: https://graph-distance-matrix.azurewebsites.net/gr/small; 此图按照顶点id顺序依次双向连接，并赋予不同的权重值
-        查看矩阵结果：
+        1. 下载小图small.gr: https://graph-distance-matrix.azurewebsites.net/gr/small; 此图按照顶点id顺序依次双向连接，并赋予不同的权重值
+        2. 查看矩阵结果：
             数组常规输入：https://graph-distance-matrix.azurewebsites.net/matrix/normal/SMALL?starts=1,2&ends=2,3,4
             数组简单输入：https://graph-distance-matrix.azurewebsites.net/matrix/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
-        查看求和结果：
+        3. 查看求和结果：
             数组常规输入：https://graph-distance-matrix.azurewebsites.net/sum/normal/SMALL?starts=1,2&ends=2,3,4
             数组简单输入：https://graph-distance-matrix.azurewebsites.net/sum/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
-        以上四次请求，其核心计算过程时一致的。
+        以上2&3的四次请求，其核心计算过程是一致的。
+    
     体验城市级别大图：
-        下载城市gr数据文件:https://graph-distance-matrix.azurewebsites.net/gr/city
-        查看矩阵和求和结果：把上述“SMALL”替换成“CITY”；
-        此应用主要场景为10K*10K级别的矩阵，建议使用数组简单输入，比如：https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000
-        体验max:https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000&max=200000
+        1. 下载城市gr数据文件:https://graph-distance-matrix.azurewebsites.net/gr/city
+        2. 查看矩阵和求和结果：把上述“SMALL”替换成“CITY”；
+        程序本身不要求起点/终点数组id值连续，求和会增加一步计算量。但为了方便验证10K*10K级别的距离矩阵场景，可以使用数组简单输入，求和结果输出，比如：https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000
+        3. 体验max:https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000&max=200000
