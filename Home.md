@@ -5,7 +5,7 @@
 # 目标
     演示以秒级以下的计算时间，10K*10K的距离矩阵的计算。如果限制搜索的最远距离范围，性能能提高到100ms以下。
     为了节省云计算资源，选取Colorado路网对应的有向图，包含435K顶点1M边；数据来自于[9th DIMACS](http://www.diag.uniroma1.it/~challenge9/download.shtml)。
-    算法采用Java实现，为了方便演示API, 使用Spring boot 实现Rest接口；程序部署2c4g的普通计算容器中。
+    算法采用Java实现，为了方便演示API, 使用Spring boot 实现Rest接口；程序现在部署Azure（Central US区）测试用b2容器实例中：200acu+3.5g内存；受限于网络和计算资源，请求会有所延迟，但不影响需要评估的亿次距离计算量级。
 
 # 接口说明
     path: /{Result-Type}/{Input-Type}/{Graph-Type}
@@ -31,4 +31,24 @@
         max: 距离最大值。
             当距离>max时，停止搜索，直接赋值Integer.MAX_VALUE（2，147，483，647）；
     其他说明：
-        当顶点不连通时，距离值=Integer.MAX_VALUE；
+        距离特殊值：
+            当顶点不连通时，距离值=Integer.MAX_VALUE；
+            当设置max，并距离值>max时，距离值=Integer。MAX_VALUE；
+        gr文件：
+            一种文本文件，数据行类似“a 1 2 1”； 对应“数据行标识 边的起点id 边的终点id 边的权重”
+
+# 体验API
+    从小图开始：
+        下载small.gr: https://graph-distance-matrix.azurewebsites.net/gr/small; 此图按照顶点id顺序依次双向连接，并赋予不同的权重值
+        查看矩阵结果：
+            数组常规输入：https://graph-distance-matrix.azurewebsites.net/matrix/normal/SMALL?starts=1,2&ends=2,3,4
+            数组简单输入：https://graph-distance-matrix.azurewebsites.net/matrix/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
+        查看求和结果：
+            数组常规输入：https://graph-distance-matrix.azurewebsites.net/sum/normal/SMALL?starts=1,2&ends=2,3,4
+            数组简单输入：https://graph-distance-matrix.azurewebsites.net/sum/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
+        以上四次请求，其核心计算过程时一致的。
+    体验城市级别大图：
+        下载城市gr数据文件:https://graph-distance-matrix.azurewebsites.net/gr/city
+        查看矩阵和求和结果：把上述“SMALL”替换成“CITY”；
+        此应用主要场景为10K*10K级别的矩阵，建议使用数组简单输入，比如：https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000
+        体验max:https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000&max=200000
