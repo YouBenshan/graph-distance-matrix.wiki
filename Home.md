@@ -53,4 +53,4 @@
         1. 下载城市gr数据文件:https://graph-distance-matrix.azurewebsites.net/gr/city
         2. 查看矩阵和求和结果：把上述“SMALL”替换成“CITY”；
         程序本身不要求起点/终点数组id值连续，求和会增加一步计算量。但为了方便验证10K*10K级别的距离矩阵场景，可以使用数组简单输入，求和结果输出，比如：https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000
-        3. 体验max:https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000&max=200000
+        3. 体验max:[体验max限制搜索范围](https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000&max=200000)
