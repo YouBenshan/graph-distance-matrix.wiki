@@ -55,18 +55,21 @@ path: /{Result-Type}/{Input-Type}/{Graph-Type}
         一种文本文件，数据行类似“a 1 2 1”； 对应“数据行标识 边的起点id 边的终点id 边的权重”
 
 # 体验API
-    从小图开始：
-        1. 下载小图small.gr: https://graph-distance-matrix.azurewebsites.net/gr/small; 此图按照顶点id顺序依次双向连接，并赋予不同的权重值
-        2. 查看矩阵结果：
-            数组常规输入：https://graph-distance-matrix.azurewebsites.net/matrix/normal/SMALL?starts=1,2&ends=2,3,4
-            数组简单输入：https://graph-distance-matrix.azurewebsites.net/matrix/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
-        3. 查看求和结果：
-            数组常规输入：https://graph-distance-matrix.azurewebsites.net/sum/normal/SMALL?starts=1,2&ends=2,3,4
-            数组简单输入：https://graph-distance-matrix.azurewebsites.net/sum/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
+## 从小图开始：
+1. 下载小图small.gr: https://graph-distance-matrix.azurewebsites.net/gr/small; 此图按照顶点id顺序依次双向连接，并赋予不同的权重值
+2. 查看矩阵结果：
+    数组常规输入：https://graph-distance-matrix.azurewebsites.net/matrix/normal/SMALL?starts=1,2&ends=2,3,4
+    
+    数组简单输入：https://graph-distance-matrix.azurewebsites.net/matrix/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
+3. 查看求和结果：
+    数组常规输入：https://graph-distance-matrix.azurewebsites.net/sum/normal/SMALL?starts=1,2&ends=2,3,4
+    
+    数组简单输入：https://graph-distance-matrix.azurewebsites.net/sum/simple/SMALL?startFirst=1&startLength=2&endFirst=2&endLength=3
         以上2&3的四次请求，其核心计算过程是一致的。
     
-    体验城市级别大图：
-        1. 下载城市gr数据文件:https://graph-distance-matrix.azurewebsites.net/gr/city
-        2. 查看矩阵和求和结果：把上述“SMALL”替换成“CITY”；
-        程序本身不要求起点/终点数组id值连续，求和会增加一步计算量。但为了方便验证10K*10K级别的距离矩阵场景，可以使用数组简单输入，求和结果输出，比如：https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000
-        3. 体验max:https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000&max=200000
+## 体验城市级别大图：
+1. 下载城市gr数据文件:https://graph-distance-matrix.azurewebsites.net/gr/city
+2. 查看矩阵和求和结果：把上述“SMALL”替换成“CITY”；
+    
+    程序本身不要求起点/终点数组id值连续，求和会增加一步计算量。但为了方便验证10K*10K级别的距离矩阵场景，可以使用数组简单输入，求和结果输出，比如：https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000
+3. 体验max:https://graph-distance-matrix.azurewebsites.net/sum/simple/CITY?startFirst=1&startLength=10000&endFirst=100000&endLength=9000&max=200000
