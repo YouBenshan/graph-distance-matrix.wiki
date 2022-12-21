@@ -8,7 +8,7 @@
     
 测试数据选取Colorado路网对应的有向图，包含435K顶点1M边；数据来自于[9th DIMACS](http://www.diag.uniroma1.it/~challenge9/download.shtml)。
 
-算法采用Java实现，为了方便演示API, 使用Spring boot 实现Rest接口；程序现在部署Azure（Central US区）测试用b2容器实例中：200acu+3.5g内存；受限于网络和计算资源，请求会有所延迟，但不影响需要评估的亿次距离计算量级。
+算法采用Java实现，为了方便演示API, 使用Spring boot 实现Rest接口；**程序现在部署Azure测试用b2容器实例中：200acu+3.5g内存；受限于网络和计算资源，请求会有所延迟**，但不影响需要评估的亿次距离计算量级。
 
 # 接口说明
 path: /{Result-Type}/{Input-Type}/{Graph-Type}
