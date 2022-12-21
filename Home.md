@@ -1,15 +1,13 @@
 # 背景
 在图数据结构Graph中，Dijkstra是计算顶点之间最短路径和最短距离的最基础的算法。在此算法基础上，为了达到更高的计算性能，更多的算法，比如A*， Highway-Hierachies(HH)， Contraction-Hierachies(CH)等算法被提出。
-
 比如CH算法，在百万级别顶点和边的图中，能够达到每秒几千次顶点间距离的计算。但在一些场景下，需要更高的计算性能，获取10K级别顶点之间的距离矩阵。仅仅依靠CH算法，需要千秒级别的计算时间。当需要计算时间在1秒甚至100ms以下时，CH等算法将无法胜任。
 
 # 目标
 演示在有限时间完成10K*10K的距离矩阵的计算。如果限制搜索的最远距离范围，性能更高。
-    
 测试数据选取Colorado路网对应的有向图，包含435K顶点1M边；数据来自于[9th DIMACS](http://www.diag.uniroma1.it/~challenge9/download.shtml)。
-Benchmark                        Mode  Cnt    Score    Error  Units
-LiteMatrixBenchmark.WithMax100K  avgt   10   58.708 ± 45.051  ms/op
-LiteMatrixBenchmark.WithoutMax   avgt   10  776.676 ± 75.316  ms/op
+
+<img width="411" alt="1671593415222" src="https://user-images.githubusercontent.com/3182104/208814153-9efc34af-8cba-4af9-9fce-4a2a03d7a772.png">
+
 (MataBook13：Windows, Intel i7-8565U, 8G Mem, JVM XMX=2G)
 
 算法采用Java实现，为了方便演示API, 使用Spring boot 实现Rest接口；**程序现在部署Azure测试用b2容器实例中：200acu+3.5g内存；受限于网络和计算资源，请求会有所延迟**，但不影响需要评估的亿次距离计算量级。
