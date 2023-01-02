@@ -11,7 +11,7 @@ The test data is from the directed graph corresponding to Colorado road network,
 
 (MataBook13：Windows, Intel i7-8565U, 8G Mem, JVM XMX=2G)
 
-The algorithm is implemented in Java. Spring boot is used to implement Rest interface. ** Application is now deployed in Azure test b2 container instance: 200acu+3.5g RAM; Due to network and computing resources, the request latency is high **.
+The algorithm is implemented in Java. Spring boot is used to implement Rest interface. **Application is now deployed in Azure test b2 container instance: 200acu+3.5g RAM; Due to network and computing resources, the request latency is high**.
 
 # API Description
 path: /{Result-Type}/{Input-Type}/{Graph-Type}
